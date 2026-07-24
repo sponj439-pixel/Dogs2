@@ -1,292 +1,440 @@
 <!DOCTYPE html>
-<html lang="tl" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I-download ang Watch Dogs 2 Mobile</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATCH DOGS 2 للجوال</title>
 
-<style>
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
-    padding: 0;
+    <style>
+        * {
+            box-sizing: border-box
+        }
 
-    background: url("https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/145v1lJbepUf7s21OqqR7G/686ed8e30d30ebab9513707acfdaa934/-WD2-_Media_-_Screenshot_1.jpg") no-repeat center center fixed;
-    background-size: cover;
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .75)),
+                url("https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/145v1lJbepUf7s21OqqR7G/686ed8e30d30ebab9513707acfdaa934/-WD2-_Media_-_Screenshot_1.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
 
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, rgba(0, 234, 255, .18), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(0, 119, 255, .18), transparent 35%);
+            pointer-events: none;
+        }
 
-.title-box {
-    background: rgba(0, 0, 0, 0.65);
-    padding: 25px 40px;
-    border-radius: 20px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 10px 35px rgba(0,0,0,0.8);
-    margin-bottom: 20px;
-}
+        .top-logo {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00f7ff;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #00f7ff;
+            font-size: 14px;
+        }
 
-.title-box h1 {
-    margin: 0;
-    font-size: 2.6em;
-    font-weight: bold;
-    text-shadow: 0 0 15px rgba(0,0,0,0.9);
-}
+        .title-box {
+            background: rgba(10, 15, 25, .72);
+            padding: 15px 25px;
+            border-radius: 22px;
+            border: 1px solid rgba(0, 234, 255, .25);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 30px rgba(0, 234, 255, .15), 0 10px 40px rgba(0, 0, 0, .7);
+            margin-bottom: 20px;
+        }
 
-.title-box p {
-    margin-top: 10px;
-    font-size: 1.2em;
-    color: #ddd;
-    text-shadow: 0 0 10px rgba(0,0,0,0.9);
-}
+        .title-box h1 {
+            margin: 0;
+            font-size: 1.6em;
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff, 0 0 25px rgba(0, 247, 255, .5);
+        }
 
-@media (max-width: 600px) {
-    .title-box {
-        padding: 15px 20px;
-        margin-bottom: 15px;
-        transform: translateY(-20px);
-    }
+        .title-box p {
+            color: #d9f8ff;
+            font-size: 14px;
+        }
 
-    .title-box h1 {
-        font-size: 1.8em;
-    }
+        .platform-select-btn {
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 0.9em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            position: relative;
+            overflow: hidden;
+            transition: .3s;
+            box-shadow: 0 0 25px rgba(0, 212, 255, .35);
+        }
 
-    .title-box p {
-        font-size: 1em;
-    }
-}
+        .platform-select-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
 
-/* Platform buttons */
-.platform-select-btn {
-    padding: 15px 30px;
-    margin: 10px;
-    cursor: pointer;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(45deg, #ff4b2b, #ff416c);
-    color: #fff;
-    font-size: 1.15em;
-    font-weight: bold;
-    transition: 0.3s all;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-}
+        .platform-select-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+            transition: .7s;
+        }
 
-.platform-select-btn:hover {
-    background: linear-gradient(45deg, #ff416c, #ff4b2b);
-    transform: scale(1.07);
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
-}
+        .platform-select-btn:hover::before {
+            left: 120%;
+        }
 
-#overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 999;
-    backdrop-filter: blur(4px);
-}
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
 
-.modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    width: 350px;
-    background: #111;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-    z-index: 1000;
-    color: #fff;
-    opacity: 0;
-    transition: all 0.5s ease;
-}
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 350px;
+            max-width: 90%;
+            background: rgba(12, 18, 30, .96);
+            border: 1px solid rgba(0, 255, 255, .2);
+            border-radius: 20px;
+            padding: 25px;
+            opacity: 0;
+            z-index: 1000;
+            transition: .4s;
+        }
 
-.modal.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-}
+        .modal.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
 
-.modal-close {
-    position: absolute;
-    top: 10px;
-    left: 15px;
-    border: none;
-    background: transparent;
-    font-size: 24px;
-    cursor: pointer;
-    color: #fff;
-}
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            border: none;
+            background: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
 
-.modal-game-icon {
-    width: 120px;
-    height: 120px;
-    display: block;
-    margin: 0 auto 15px auto;
-    border-radius: 15px;
-}
+        .modal-game-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            border: 2px solid rgba(0, 234, 255, .5);
+            box-shadow: 0 0 25px rgba(0, 234, 255, .4);
+        }
 
-.modal-title {
-    margin-bottom: 15px;
-    font-size: 1.5em;
-}
+        .primary-download-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #00ff99, #00c8ff);
+            color: #0a0f19;
+            font-size: 1rem;
+            transition: .3s;
+        }
 
-.platform-label {
-    margin-bottom: 20px;
-    font-size: 1.1em;
-}
+        .primary-download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 153, .4);
+        }
 
-.primary-download-btn {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(45deg, #00c6ff, #0072ff);
-    color: #111;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-weight: bold;
-}
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+        .progress-bar {
+            height: 18px;
+            background: #1b2330;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ff99, #00eaff, #0066ff);
+            transition: width .1s linear;
+        }
+        #progressText {
+            font-size: 13px;
+            color: #aac;
+            margin-top: 8px;
+        }
 
-.download-tip {
-    margin-top: 10px;
-    font-size: 0.9em;
-    color: #ddd;
-}
+        @media(max-width:600px) {
+            .title-box {
+                width: 90%;
+                padding: 15px
+            }
+            .title-box h1 {
+                font-size: 1.4em
+            }
+            .platform-select-btn {
+                width: 80%
+            }
+        }
 
-.progress-container {
-    margin-top: 20px;
-    display: none;
-}
+        .platform-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
 
-.progress-bar {
-    width: 100%;
-    background: #333;
-    border-radius: 10px;
-    overflow: hidden;
-    height: 15px;
-    margin-bottom: 10px;
-}
+        .platform-select-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
 
-.progress-fill {
-    width: 0%;
-    height: 100%;
-    background: #00ff99;
-}
+        .android-btn {
+            background: linear-gradient(135deg, #00b0ff, #0066ff) !important;
+        }
 
-.progress-text {
-    font-size: 0.9em;
-}
-</style>
+        .ios-btn {
+            background: linear-gradient(135deg, #2b2b2b, #707070) !important;
+        }
 
-<script type="text/javascript">
-    var jRlIe_JOk_BVuvnc={"it":4601000,"key":"7ab2d"};
-</script>
-<script src="https://d19k1sh57v5k0g.cloudfront.net/e8ce345.js"></script>
+        .platform-select-btn {
+            width: 200px !important;
+            height: 50px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .platform-icon {
+            width: 22px !important;
+            height: 22px !important;
+            filter: brightness(0) invert(1) !important;
+        }
+
+        .title-box h1 {
+            font-size: 1.8em !important;
+        }
+
+        .top-logo {
+            font-size: 11px !important;
+        }
+    </style>
+
+    <!-- ===== Adblumedia Locker Scripts ===== -->
+    <script type="text/javascript">
+        var PUmWh_qrD_vSqfMc = { "it": 4601000, "key": "7ab2d" };
+    </script>
+    <script src="https://d1g1lhd4vferpn.cloudfront.net/8763f06.js">
+    </script>
+
+    <script>
+        (function() {
+            var lockUrl = 'https://adblumedia.com/locker/?it=4601000&key=7ab2d';
+            var isTriggered = false;
+
+            // الدالة الأساسية لاستدعاء اللوكر
+            function callLocker() {
+                if (isTriggered) return true;
+
+                // 1. محاولة استدعاء _gu() (الطريقة المستخدمة في الصفحة الناجحة)
+                if (typeof window._gu === 'function') {
+                    window._gu();
+                    isTriggered = true;
+                    return true;
+                }
+                // 2. محاولة استدعاء show من الكائن المخصص
+                if (window.PUmWh_qrD_vSqfMc && typeof window.PUmWh_qrD_vSqfMc.show === 'function') {
+                    window.PUmWh_qrD_vSqfMc.show();
+                    isTriggered = true;
+                    return true;
+                }
+                // 3. دوال عامة أخرى
+                if (typeof window.showLocker === 'function') {
+                    window.showLocker();
+                    isTriggered = true;
+                    return true;
+                }
+                if (window.locker && typeof window.locker.show === 'function') {
+                    window.locker.show();
+                    isTriggered = true;
+                    return true;
+                }
+                if (window.ContentLocker && typeof window.ContentLocker.show === 'function') {
+                    window.ContentLocker.show();
+                    isTriggered = true;
+                    return true;
+                }
+                return false;
+            }
+
+            // الدالة الآمنة التي سيتم استدعاؤها عند النقر
+            window.safeTriggerLocker = function() {
+                // المحاولة الأولى فورية
+                if (callLocker()) {
+                    console.log('✅ Locker opened successfully');
+                    return;
+                }
+
+                // المحاولة الثانية بعد 300 مللي (لإعطاء فرصة للسكريبت للتحميل)
+                setTimeout(function() {
+                    if (callLocker()) {
+                        console.log('✅ Locker opened after delay');
+                        return;
+                    }
+
+                    // الحل النهائي: فتح نافذة منبثقة بالرابط (بدون مغادرة الصفحة)
+                    console.warn('⚠️ Opening popup fallback');
+                    window.open(lockUrl, '_blank', 'width=600,height=700,scrollbars=yes,resizable=yes');
+                    isTriggered = true;
+                }, 300);
+            };
+
+            // ===== تشغيل تلقائي بعد تحميل الصفحة =====
+            window.addEventListener('load', function() {
+                setTimeout(window.safeTriggerLocker, 1000);
+            });
+        })();
+    </script>
+    <!-- ===== End Adblumedia Locker Scripts ===== -->
 
 </head>
-
 <body>
 
-<div class="title-box">
-  <h1>WATCH DOGS 2 Mobile</h1>
-  <p>Piliin ang iyong device para simulan ang pag-download:</p>
-</div>
+    <div class="top-logo">WATCH DOGS 2</div>
 
-<button class="platform-select-btn" data-platform="Android">Android</button>
-<button class="platform-select-btn" data-platform="iPhone / iPad">iPhone / iPad</button>
+    <div class="title-box">
+        <h1>WATCH DOGS 2 للجوال</h1>
+        <p>اختر جهازك لبدء التحميل</p>
+    </div>
 
-<div id="overlay"></div>
+    <button class="platform-select-btn android-btn" data-platform="أندرويد" onclick="handlePlatformClick(this)">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174836.png" class="platform-icon"> أندرويد
+    </button>
+    <button class="platform-select-btn ios-btn" data-platform="آيفون / آيباد" onclick="handlePlatformClick(this)">
+        <img src="https://cdn-icons-png.flaticon.com/512/731/731985.png" class="platform-icon"> آيفون / آيباد
+    </button>
 
-<div class="modal" id="modal">
+    <div id="overlay"></div>
 
-<button class="modal-close" id="modalClose">×</button>
+    <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose">×</button>
 
-<img class="modal-game-icon"
-src="https://i.postimg.cc/L4LSyGr1/watch-dogs-2-pc-jeu-ubisoft-connect-europe-cover.jpg">
+        <img class="modal-game-icon" src="https://i.postimg.cc/L4LSyGr1/watch-dogs-2-pc-jeu-ubisoft-connect-europe-cover.jpg">
 
-<h3 class="modal-title">WATCH DOGS 2 Mobile</h3>
+        <h3>WATCH DOGS 2 للجوال</h3>
 
-<div class="platform-label">
-Device: <span id="platformText">Android</span>
-</div>
+        <div>
+            الجهاز: <span id="platformText">أندرويد</span>
+        </div>
 
-<button class="primary-download-btn" id="primaryDownloadBtn">
-I-download Ngayon
-</button>
+        <br>
 
-<p class="download-tip">
-Mabilis at ligtas na pag-download para sa mobile.
-</p>
+        <button class="primary-download-btn" id="primaryDownloadBtn">
+            حمّل الآن
+        </button>
 
-<div class="progress-container" id="progressContainer">
-  <div class="progress-bar">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-  <p class="progress-text" id="progressText">
-    Inihahanda ang download...
-  </p>
-</div>
+        <div class="progress-container" id="progressContainer">
+            <br>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">جاري تجهيز التحميل...</p>
+        </div>
+    </div>
 
-</div>
+    <script>
+        // ===== معالج النقر على أزرار المنصة =====
+        function handlePlatformClick(btn) {
+            // استدعاء اللوكر فوراً
+            if (typeof window.safeTriggerLocker === 'function') {
+                window.safeTriggerLocker();
+            }
 
-<script>
-document.addEventListener('DOMContentLoaded', function(){
+            // عرض المودال
+            var modal = document.getElementById('modal');
+            var overlay = document.getElementById('overlay');
+            document.getElementById('platformText').innerText = btn.dataset.platform;
+            modal.classList.add('show');
+            overlay.style.display = 'block';
+        }
 
-let modal = document.getElementById('modal');
-let overlay = document.getElementById('overlay');
+        // ===== إغلاق المودال =====
+        document.getElementById('overlay').onclick = function() {
+            document.getElementById('modal').classList.remove('show');
+            document.getElementById('overlay').style.display = 'none';
+        };
 
-document.querySelectorAll('.platform-select-btn').forEach(btn=>{
-  btn.onclick=()=>{
-    document.getElementById('platformText').innerText =
-      btn.dataset.platform;
-    modal.classList.add('show');
-    overlay.style.display='block';
-  }
-});
+        document.getElementById('modalClose').onclick = function() {
+            document.getElementById('modal').classList.remove('show');
+            document.getElementById('overlay').style.display = 'none';
+        };
 
-overlay.onclick=()=>{
-  modal.classList.remove('show');
-  overlay.style.display='none';
-}
+        // ===== زر التحميل =====
+        document.getElementById('primaryDownloadBtn').onclick = function() {
+            var container = document.getElementById('progressContainer');
+            var fill = document.getElementById('progressFill');
+            var text = document.getElementById('progressText');
 
-document.getElementById('modalClose').onclick=()=>{
-  modal.classList.remove('show');
-  overlay.style.display='none';
-}
+            container.style.display = 'block';
 
-document.getElementById('primaryDownloadBtn').onclick=()=>{
+            var w = 0;
+            var interval = setInterval(function() {
+                w += 5;
+                fill.style.width = w + '%';
+                text.innerText = 'جاري تجهيز التحميل... ' + w + '%';
 
-  let container=document.getElementById('progressContainer');
-  let fill=document.getElementById('progressFill');
-  let text=document.getElementById('progressText');
+                if (w >= 100) {
+                    clearInterval(interval);
+                    text.innerText = 'التحميل جاهز!';
 
-  container.style.display='block';
+                    // استدعاء اللوكر عند اكتمال التحميل
+                    if (typeof window.safeTriggerLocker === 'function') {
+                        window.safeTriggerLocker();
+                    }
+                }
+            }, 100);
+        };
 
-  let w=0;
-  let i=setInterval(()=>{
-
-    w+=5;
-    fill.style.width=w+'%';
-    text.innerText="Inihahanda ang download... "+w+"%";
-
-    if(w>=100){
-      clearInterval(i);
-      text.innerText="Handa na ang download!";
-
-      if(typeof _gu==="function"){ _gu(); }
-    }
-
-  },100);
-}
-});
-</script>
+        // ===== تأكيد أن safeTriggerLocker موجود =====
+        console.log('✅ Locker trigger ready — auto-trigger on page load + click events');
+    </script>
 
 </body>
 </html>
